@@ -29,14 +29,14 @@ const projects = [
 const KIND = { web: "Web app", mobile: "Mobile app", design: "UI/UX design" };
 
 // ============================================================
-//  Hero: kode <h1> dirender menjadi judul
+//  Nav: switch from the concrete hero style to the page style on scroll
 // ============================================================
 const root = document.documentElement;
-if (root.classList.contains("compile")) {
-  const title = document.getElementById("heroTitle");
-  const go = () => setTimeout(() => title.classList.add("rendered"), 1100);
-  document.fonts ? document.fonts.ready.then(go) : go();
-}
+const nav = document.querySelector(".nav");
+const hero = document.querySelector(".hero");
+new IntersectionObserver(([e]) => nav.classList.toggle("scrolled", !e.isIntersecting), {
+  rootMargin: "-68px 0px 0px 0px",
+}).observe(hero);
 
 // ============================================================
 //  Proyek

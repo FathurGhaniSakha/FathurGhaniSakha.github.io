@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fathur — Web Developer</title>
-  <meta name="description" content="Fathur, Informatics Engineering student at Universitas Brawijaya. I build websites for organizations and companies with Laravel and WordPress." />
+  <title>Fathur Ghani Sakha</title>
+  <meta name="description" content="Fathur Ghani Sakha, Informatics Engineering student at Universitas Brawijaya. Cybersecurity, quality assurance, the web, and student leadership." />
+  <meta name="theme-color" content="#8c8881" />
   <script>
-    // Apply theme & animation mode before the page renders, to avoid a flash.
     (function () {
-      var d = document.documentElement;
       var t = localStorage.getItem("theme");
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      d.dataset.theme = t;
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("compile");
+      document.documentElement.dataset.theme = t;
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="fathur.jpg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -28,10 +27,9 @@
       <a href="#top" class="logo">Fathur</a>
       <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="#projects">Projects</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#education">Education</a></li>
+          <li><a href="#projects">Work</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -42,100 +40,100 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap" id="top">
-      <p class="status"><span class="status-dot" aria-hidden="true"></span>Available for new projects</p>
-      <h1 class="hero-title" id="heroTitle"><span class="tag" aria-hidden="true">&lt;h1&gt;</span>I'm Fathur. I build clean, easy-to-use websites.<span class="tag" aria-hidden="true">&lt;/h1&gt;</span></h1>
-      <p class="lead">
-        Informatics Engineering student at Universitas Brawijaya. I build websites for
-        organizations and companies, from public pages to admin dashboards.
-      </p>
-      <div class="actions">
-        <a href="#projects" class="btn btn-solid">See projects</a>
-        <a href="#contact" class="btn btn-line">Get in touch</a>
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <h1 class="name" id="name">
+            <span>Fathur</span>
+            <span>Ghani</span>
+            <span>Sakha</span>
+          </h1>
+          <p class="hero-lead">
+            Informatics student at Universitas Brawijaya, based in Malang.
+            I look for weak spots in systems, test software until it holds up,
+            build websites, and spent a year in student government.
+          </p>
+        </div>
+        <figure class="portrait">
+          <img src="fathur.jpg" width="866" height="1400" alt="Fathur standing in a striped linen shirt, white trousers, and dark sunglasses." />
+        </figure>
       </div>
     </section>
 
-    <section class="section wrap" id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <h2 id="projects-title">Projects</h2>
-      </div>
-      <ul class="projects" id="projectList"><!-- filled by script.js --></ul>
-    </section>
-
-    <section class="section wrap about" id="about" aria-labelledby="about-title">
+    <section class="section wrap" id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <div class="about-text">
-        <p>
-          I like building websites their owners can manage themselves. On the FORSIKA
-          website, for example, the board can publish news, manage events, and update the
-          cabinet structure without touching any code.
+      <div class="section-body">
+        <p class="big">
+          I'm curious about how things work, and how they break.
         </p>
         <p>
-          I'm currently studying at Universitas Brawijaya and building my own projects to
-          sharpen my skills, from interfaces to APIs. I'm open to internships, freelance
-          projects, and collaborations.
+          That curiosity has taken me through a few different rooms: building websites for a
+          campus organization and an IT consultancy, testing products as a QA intern, and
+          running penetration tests as a cybersecurity intern in Jakarta.
         </p>
+        <p>
+          Outside of tech, I chaired the inter-parliamentary cooperation committee in the
+          student house of representatives at Universitas Brawijaya, leading a team of ten.
+          I'm open to internships, projects, and good conversations.
+        </p>
+        <dl class="fields">
+          <div><dt>Security</dt><dd>Penetration testing</dd></div>
+          <div><dt>Quality</dt><dd>Software testing and QA</dd></div>
+          <div><dt>Web</dt><dd>Laravel, WordPress, React, Tailwind</dd></div>
+          <div><dt>People</dt><dd>Leadership, diplomacy</dd></div>
+        </dl>
       </div>
-      <dl class="stack">
-        <div><dt>Frontend</dt><dd>HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind</dd></div>
-        <div><dt>Backend</dt><dd>Node.js, Express, PHP, Laravel, REST API</dd></div>
-        <div><dt>Data &amp; tools</dt><dd>MySQL, PostgreSQL, MongoDB, Git, Docker, Figma</dd></div>
-      </dl>
     </section>
 
     <section class="section wrap" id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
-      <ol class="timeline">
+      <ol class="section-body timeline">
         <li>
           <p class="when">Jul – Oct 2026</p>
-          <div>
-            <h3>Cyber Security Analyst Intern, PCI Quality</h3>
-            <p>Jakarta, on-site. Performed penetration testing.</p>
-          </div>
+          <h3>Cyber Security Analyst Intern</h3>
+          <p class="org">PCI Quality, Jakarta</p>
+          <p>Performed penetration testing on-site.</p>
         </li>
         <li>
           <p class="when">Jan – Feb 2026</p>
-          <div>
-            <h3>Quality Assurance Intern, Nexora Technology</h3>
-            <p>PT Alfarhein Teknologi Investama, Jakarta, hybrid. Worked on quality assurance.</p>
-          </div>
+          <h3>Quality Assurance Intern</h3>
+          <p class="org">Nexora Technology (PT Alfarhein Teknologi Investama), Jakarta</p>
+          <p>Tested products as part of the QA team, working hybrid.</p>
         </li>
         <li>
           <p class="when">Dec 2024 – Dec 2025</p>
-          <div>
-            <h3>Chairman of the Committee for Inter-Parliamentary Cooperation, DPM Universitas Brawijaya</h3>
-            <p>Malang. Led 10 staff members and the student parliament's diplomacy.</p>
-          </div>
+          <h3>Chairman, Committee for Inter-Parliamentary Cooperation</h3>
+          <p class="org">House of Student Representatives (DPM), Universitas Brawijaya</p>
+          <p>Led 10 staff members and the student parliament's diplomacy with other campuses.</p>
         </li>
         <li>
-          <p class="when">Nov 2024 – present</p>
-          <div>
-            <h3>Freelance Web Developer</h3>
-            <p>Building websites for clients, including PCI Quality and FORSIKA FP UB.</p>
-          </div>
+          <p class="when">Nov 2024 – now</p>
+          <h3>Freelance Web Developer</h3>
+          <p class="org">Clients include PCI Quality and FORSIKA FP UB</p>
+          <p>Building websites that their owners can manage without touching code.</p>
         </li>
       </ol>
     </section>
 
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected work</h2>
+      <ul class="section-body projects" id="projectList"><!-- filled by script.js --></ul>
+    </section>
+
     <section class="section wrap" id="education" aria-labelledby="education-title">
       <h2 id="education-title">Education</h2>
-      <ol class="timeline">
-        <li>
-          <p class="when">2023 – present</p>
-          <div>
-            <h3>B.S. in Informatics Engineering, Universitas Brawijaya</h3>
-            <p>Currently enrolled.</p>
-          </div>
-        </li>
-      </ol>
+      <div class="section-body">
+        <h3>B.S. Informatics Engineering</h3>
+        <p class="org">Universitas Brawijaya, 2023 – now</p>
+      </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div>
-          <h2 id="contact-title">Have a project or an internship offer? Get in touch.</h2>
-          <p>WhatsApp is the fastest way to reach me. You can also use this form to send an email.</p>
-          <a class="btn btn-wa" href="https://wa.me/6285817564214" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <h2 id="contact-title">Say hello.</h2>
+          <p>WhatsApp is the fastest way to reach me. You can also send an email with the form.</p>
+          <a class="btn" href="https://wa.me/6285817564214" target="_blank" rel="noopener">Chat on WhatsApp</a>
           <ul class="socials">
             <li><a href="https://www.linkedin.com/in/fathur-ghani-sakha-b4a89b28a/" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="https://www.instagram.com/fathurghanisakha/" target="_blank" rel="noopener">Instagram</a></li>
@@ -146,7 +144,7 @@
           <label>Name<input type="text" name="name" autocomplete="name" required /></label>
           <label>Email<input type="email" name="email" autocomplete="email" required /></label>
           <label>Message<textarea name="message" rows="5" required></textarea></label>
-          <button type="submit" class="btn btn-solid">Send email</button>
+          <button type="submit" class="btn">Send email</button>
           <p class="form-note" id="formNote" role="status"></p>
         </form>
       </div>
@@ -154,7 +152,7 @@
   </main>
 
   <footer class="footer wrap">
-    <p>© <span id="year"></span> Fathur</p>
+    <p>© <span id="year"></span> Fathur Ghani Sakha</p>
     <a href="#top">Back to top</a>
   </footer>
 
