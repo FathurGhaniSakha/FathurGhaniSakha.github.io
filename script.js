@@ -8,17 +8,17 @@ const CONTACT_EMAIL = "fathurghanisakha@gmail.com";
 // Data proyek. category: "web" | "mobile" | "design". Isi demo/repo dengan URL, atau null.
 const projects = [
   {
-    title: "Website FORSIKA FP UB",
+    title: "FORSIKA FP UB Website",
     description:
-      "Website Forum Studi Islam Insan Kamil, Fakultas Pertanian Universitas Brawijaya. Berisi berita dengan kategori, pencarian, dan komentar, agenda kegiatan, prestasi, info penyewaan barang, serta profil dan struktur kabinet. Pengurus mengelola semua konten lewat dashboard admin.",
+      "Website for Forum Studi Islam Insan Kamil, Faculty of Agriculture, Universitas Brawijaya. It features news with categories, search, and comments, an events calendar, achievements, equipment rental info, and the organization's profile and cabinet structure. The board manages all content through an admin dashboard.",
     category: "web",
     tags: ["Laravel 12", "Blade", "Tailwind CSS", "Alpine.js", "TinyMCE"],
     demo: null, // forsika.ub.ac.id sedang tidak aktif (hosting kedaluwarsa). Isi lagi jika sudah aktif.
     repo: null,
   },
   {
-    title: "Website PCI Quality",
-    description: "Website perusahaan untuk PCI Quality, konsultan IT.",
+    title: "PCI Quality Website",
+    description: "Company website for PCI Quality, an IT consulting firm.",
     category: "web",
     tags: ["WordPress", "Elementor", "HTML", "JavaScript"],
     demo: "https://pci-quality.com",
@@ -26,7 +26,7 @@ const projects = [
   },
 ];
 
-const KIND = { web: "Aplikasi web", mobile: "Aplikasi mobile", design: "Desain UI/UX" };
+const KIND = { web: "Web app", mobile: "Mobile app", design: "UI/UX design" };
 
 // ============================================================
 //  Hero: kode <h1> dirender menjadi judul
@@ -41,7 +41,7 @@ if (root.classList.contains("compile")) {
 // ============================================================
 //  Proyek
 // ============================================================
-const list = document.getElementById("projects");
+const list = document.getElementById("projectList");
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -50,14 +50,14 @@ function esc(s) {
 function renderProjects(filter) {
   const items = projects.filter((p) => filter === "all" || p.category === filter);
   if (!items.length) {
-    list.innerHTML = `<li class="projects-empty">Belum ada proyek di kategori ini.</li>`;
+    list.innerHTML = `<li class="projects-empty">No projects in this category yet.</li>`;
     return;
   }
   list.innerHTML = items
     .map((p) => {
       const links = [
-        p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Kunjungi situs<span class="sr"> ${esc(p.title)}</span></a>` : "",
-        p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">Lihat kode<span class="sr"> ${esc(p.title)}</span></a>` : "",
+        p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Visit site<span class="sr"> ${esc(p.title)}</span></a>` : "",
+        p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">View code<span class="sr"> ${esc(p.title)}</span></a>` : "",
       ].join("");
       return `
         <li class="project">
@@ -89,7 +89,7 @@ renderProjects("all");
 // ============================================================
 const themeBtn = document.getElementById("themeToggle");
 function syncThemeLabel() {
-  themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Ganti ke tema terang" : "Ganti ke tema gelap");
+  themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
 }
 themeBtn.addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
@@ -133,20 +133,20 @@ form.addEventListener("submit", (e) => {
   });
   if (firstBad) {
     note.textContent = firstBad.type === "email" && firstBad.value
-      ? "Format email belum benar. Contoh: nama@domain.com"
-      : "Lengkapi nama, email, dan pesan sebelum mengirim.";
+      ? "Please enter a valid email, e.g. name@domain.com"
+      : "Please fill in your name, email, and message before sending.";
     firstBad.focus();
     return;
   }
   if (!CONTACT_EMAIL) {
-    note.textContent = "Form belum bisa dipakai: alamat email tujuan belum diatur.";
+    note.textContent = "This form is not available yet: no recipient email is set.";
     return;
   }
   const d = new FormData(form);
-  const subject = `Pesan dari ${d.get("name")}`;
+  const subject = `Message from ${d.get("name")}`;
   const body = `${d.get("message")}\n\n${d.get("name")} (${d.get("email")})`;
   location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  note.textContent = "Aplikasi email Anda dibuka dengan pesan yang sudah terisi. Tinggal tekan kirim.";
+  note.textContent = "Your email app has opened with the message filled in. Just hit send.";
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();

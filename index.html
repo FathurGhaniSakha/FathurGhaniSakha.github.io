@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fathur — Developer Web</title>
-  <meta name="description" content="Fathur, mahasiswa Teknik Informatika Universitas Brawijaya. Membangun website organisasi dan perusahaan dengan Laravel dan WordPress." />
+  <title>Fathur — Web Developer</title>
+  <meta name="description" content="Fathur, Informatics Engineering student at Universitas Brawijaya. I build websites for organizations and companies with Laravel and WordPress." />
   <script>
-    // Pasang tema & mode animasi sebelum halaman tampil, agar tidak berkedip.
+    // Apply theme & animation mode before the page renders, to avoid a flash.
     (function () {
       var d = document.documentElement;
       var t = localStorage.getItem("theme");
@@ -21,20 +21,21 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <a class="skip" href="#main">Lewati ke konten</a>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav">
     <div class="wrap nav-inner">
       <a href="#top" class="logo">Fathur</a>
-      <nav aria-label="Navigasi utama">
+      <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="#proyek">Proyek</a></li>
-          <li><a href="#tentang">Tentang</a></li>
-          <li><a href="#pendidikan">Pendidikan</a></li>
-          <li><a href="#kontak">Kontak</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <button class="theme-btn" id="themeToggle" type="button" aria-label="Ganti ke tema gelap">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to dark theme">
         <span class="theme-swatch" aria-hidden="true"></span>
       </button>
     </div>
@@ -42,65 +43,99 @@
 
   <main id="main">
     <section class="hero wrap" id="top">
-      <p class="status"><span class="status-dot" aria-hidden="true"></span>Tersedia untuk proyek baru</p>
-      <h1 class="hero-title" id="heroTitle"><span class="tag" aria-hidden="true">&lt;h1&gt;</span>Saya Fathur. Saya membangun web yang rapi dan mudah dipakai.<span class="tag" aria-hidden="true">&lt;/h1&gt;</span></h1>
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Available for new projects</p>
+      <h1 class="hero-title" id="heroTitle"><span class="tag" aria-hidden="true">&lt;h1&gt;</span>I'm Fathur. I build clean, easy-to-use websites.<span class="tag" aria-hidden="true">&lt;/h1&gt;</span></h1>
       <p class="lead">
-        Mahasiswa Teknik Informatika Universitas Brawijaya. Saya membangun website untuk
-        organisasi dan perusahaan, dari halaman publik sampai dashboard admin.
+        Informatics Engineering student at Universitas Brawijaya. I build websites for
+        organizations and companies, from public pages to admin dashboards.
       </p>
       <div class="actions">
-        <a href="#proyek" class="btn btn-solid">Lihat proyek</a>
-        <a href="#kontak" class="btn btn-line">Hubungi saya</a>
+        <a href="#projects" class="btn btn-solid">See projects</a>
+        <a href="#contact" class="btn btn-line">Get in touch</a>
       </div>
     </section>
 
-    <section class="section wrap" id="proyek" aria-labelledby="proyek-judul">
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
-        <h2 id="proyek-judul">Proyek</h2>
+        <h2 id="projects-title">Projects</h2>
       </div>
-      <ul class="projects" id="projects"><!-- diisi oleh script.js --></ul>
+      <ul class="projects" id="projectList"><!-- filled by script.js --></ul>
     </section>
 
-    <section class="section wrap about" id="tentang" aria-labelledby="tentang-judul">
-      <h2 id="tentang-judul">Tentang</h2>
+    <section class="section wrap about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
       <div class="about-text">
         <p>
-          Saya senang membuat website yang bisa dikelola sendiri oleh pemiliknya. Di website
-          FORSIKA, misalnya, pengurus bisa menulis berita, mengatur agenda, dan memperbarui
-          struktur kabinet tanpa menyentuh kode.
+          I like building websites their owners can manage themselves. On the FORSIKA
+          website, for example, the board can publish news, manage events, and update the
+          cabinet structure without touching any code.
         </p>
         <p>
-          Saat ini saya masih kuliah di Universitas Brawijaya dan membangun proyek sendiri
-          untuk melatih kemampuan, dari antarmuka sampai API. Saya terbuka untuk magang,
-          proyek lepas, dan kolaborasi.
+          I'm currently studying at Universitas Brawijaya and building my own projects to
+          sharpen my skills, from interfaces to APIs. I'm open to internships, freelance
+          projects, and collaborations.
         </p>
       </div>
       <dl class="stack">
         <div><dt>Frontend</dt><dd>HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind</dd></div>
         <div><dt>Backend</dt><dd>Node.js, Express, PHP, Laravel, REST API</dd></div>
-        <div><dt>Data &amp; alat</dt><dd>MySQL, PostgreSQL, MongoDB, Git, Docker, Figma</dd></div>
+        <div><dt>Data &amp; tools</dt><dd>MySQL, PostgreSQL, MongoDB, Git, Docker, Figma</dd></div>
       </dl>
     </section>
 
-    <section class="section wrap" id="pendidikan" aria-labelledby="pendidikan-judul">
-      <h2 id="pendidikan-judul">Pendidikan</h2>
+    <section class="section wrap" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
       <ol class="timeline">
         <li>
-          <p class="when">2023 – sekarang</p>
+          <p class="when">Jul – Oct 2026</p>
           <div>
-            <h3>S1 Teknik Informatika, Universitas Brawijaya</h3>
-            <p>Sedang menempuh studi.</p>
+            <h3>Cyber Security Analyst Intern, PCI Quality</h3>
+            <p>Jakarta, on-site. Performed penetration testing.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jan – Feb 2026</p>
+          <div>
+            <h3>Quality Assurance Intern, Nexora Technology</h3>
+            <p>PT Alfarhein Teknologi Investama, Jakarta, hybrid. Worked on quality assurance.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Dec 2024 – Dec 2025</p>
+          <div>
+            <h3>Chairman of the Committee for Inter-Parliamentary Cooperation, DPM Universitas Brawijaya</h3>
+            <p>Malang. Led 10 staff members and the student parliament's diplomacy.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Nov 2024 – present</p>
+          <div>
+            <h3>Freelance Web Developer</h3>
+            <p>Building websites for clients, including PCI Quality and FORSIKA FP UB.</p>
           </div>
         </li>
       </ol>
     </section>
 
-    <section class="contact" id="kontak" aria-labelledby="kontak-judul">
+    <section class="section wrap" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">2023 – present</p>
+          <div>
+            <h3>B.S. in Informatics Engineering, Universitas Brawijaya</h3>
+            <p>Currently enrolled.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div>
-          <h2 id="kontak-judul">Punya proyek atau tawaran magang? Hubungi saya.</h2>
-          <p>Cara tercepat lewat WhatsApp. Bisa juga isi form ini untuk mengirim email.</p>
-          <a class="btn btn-wa" href="https://wa.me/6285817564214" target="_blank" rel="noopener">Chat di WhatsApp</a>
+          <h2 id="contact-title">Have a project or an internship offer? Get in touch.</h2>
+          <p>WhatsApp is the fastest way to reach me. You can also use this form to send an email.</p>
+          <a class="btn btn-wa" href="https://wa.me/6285817564214" target="_blank" rel="noopener">Chat on WhatsApp</a>
           <ul class="socials">
             <li><a href="https://www.linkedin.com/in/fathur-ghani-sakha-b4a89b28a/" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="https://www.instagram.com/fathurghanisakha/" target="_blank" rel="noopener">Instagram</a></li>
@@ -108,10 +143,10 @@
           </ul>
         </div>
         <form class="form" id="contactForm" novalidate>
-          <label>Nama<input type="text" name="name" autocomplete="name" required /></label>
+          <label>Name<input type="text" name="name" autocomplete="name" required /></label>
           <label>Email<input type="email" name="email" autocomplete="email" required /></label>
-          <label>Pesan<textarea name="message" rows="5" required></textarea></label>
-          <button type="submit" class="btn btn-solid">Kirim email</button>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <button type="submit" class="btn btn-solid">Send email</button>
           <p class="form-note" id="formNote" role="status"></p>
         </form>
       </div>
@@ -120,7 +155,7 @@
 
   <footer class="footer wrap">
     <p>© <span id="year"></span> Fathur</p>
-    <a href="#top">Kembali ke atas</a>
+    <a href="#top">Back to top</a>
   </footer>
 
   <script src="script.js"></script>
