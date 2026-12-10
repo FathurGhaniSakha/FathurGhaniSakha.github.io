@@ -1,214 +1,152 @@
 // ============================================================
-//  DATA PROYEK — edit bagian ini untuk menampilkan proyek Anda
-//  category: "web" | "mobile" | "design"
+//  PENGATURAN — ubah bagian ini
 // ============================================================
+
+// Email tujuan form kontak. Form akan membuka aplikasi email pengunjung.
+const CONTACT_EMAIL = "fathurghanisakha@gmail.com";
+
+// Data proyek. category: "web" | "mobile" | "design". Isi demo/repo dengan URL, atau null.
 const projects = [
   {
-    title: "Toko Online UMKM",
-    description: "Platform e-commerce dengan keranjang belanja, pembayaran online, dan dashboard admin.",
+    title: "Website FORSIKA FP UB",
+    description:
+      "Website Forum Studi Islam Insan Kamil, Fakultas Pertanian Universitas Brawijaya. Berisi berita dengan kategori, pencarian, dan komentar, agenda kegiatan, prestasi, info penyewaan barang, serta profil dan struktur kabinet. Pengurus mengelola semua konten lewat dashboard admin.",
     category: "web",
-    tags: ["Laravel", "MySQL", "Tailwind"],
-    emoji: "🛒",
-    gradient: ["#22d3ee", "#3b82f6"],
-    demo: "#",
-    repo: "#",
-  },
-  {
-    title: "Dashboard Analitik",
-    description: "Dashboard real-time untuk memantau penjualan dan performa bisnis dengan grafik interaktif.",
-    category: "web",
-    tags: ["React", "Node.js", "Chart.js"],
-    emoji: "📊",
-    gradient: ["#a78bfa", "#ec4899"],
-    demo: "#",
-    repo: "#",
-  },
-  {
-    title: "Aplikasi Catatan Keuangan",
-    description: "Aplikasi mobile untuk mencatat pemasukan & pengeluaran harian dengan laporan bulanan.",
-    category: "mobile",
-    tags: ["React Native", "Firebase"],
-    emoji: "💰",
-    gradient: ["#22c55e", "#14b8a6"],
-    demo: "#",
-    repo: "#",
-  },
-  {
-    title: "Redesign Aplikasi Ojek",
-    description: "Studi kasus UI/UX: menyederhanakan alur pemesanan agar 30% lebih cepat.",
-    category: "design",
-    tags: ["Figma", "User Research"],
-    emoji: "🎨",
-    gradient: ["#f59e0b", "#ef4444"],
-    demo: "#",
+    tags: ["Laravel 12", "Blade", "Tailwind CSS", "Alpine.js", "TinyMCE"],
+    demo: null, // forsika.ub.ac.id sedang tidak aktif (hosting kedaluwarsa). Isi lagi jika sudah aktif.
     repo: null,
   },
   {
-    title: "REST API Sekolah",
-    description: "API untuk sistem informasi sekolah: data siswa, nilai, dan absensi dengan autentikasi JWT.",
+    title: "Website PCI Quality",
+    description: "Website perusahaan untuk PCI Quality, konsultan IT.",
     category: "web",
-    tags: ["Express", "PostgreSQL", "JWT"],
-    emoji: "🏫",
-    gradient: ["#6366f1", "#22d3ee"],
-    demo: null,
-    repo: "#",
-  },
-  {
-    title: "Aplikasi Resep Masakan",
-    description: "Aplikasi pencarian resep dengan fitur favorit dan daftar belanja otomatis.",
-    category: "mobile",
-    tags: ["Flutter", "REST API"],
-    emoji: "🍳",
-    gradient: ["#f97316", "#facc15"],
-    demo: "#",
-    repo: "#",
+    tags: ["WordPress", "Elementor", "HTML", "JavaScript"],
+    demo: "https://pci-quality.com",
+    repo: null,
   },
 ];
 
-// Kata-kata untuk efek mengetik di hero
-const typedWords = ["cepat", "responsif", "modern", "bermanfaat"];
+const KIND = { web: "Aplikasi web", mobile: "Aplikasi mobile", design: "Desain UI/UX" };
 
 // ============================================================
-//  Render proyek
+//  Hero: kode <h1> dirender menjadi judul
 // ============================================================
-const grid = document.getElementById("projectsGrid");
+const root = document.documentElement;
+if (root.classList.contains("compile")) {
+  const title = document.getElementById("heroTitle");
+  const go = () => setTimeout(() => title.classList.add("rendered"), 1100);
+  document.fonts ? document.fonts.ready.then(go) : go();
+}
 
-function renderProjects() {
-  grid.innerHTML = projects
-    .map(
-      (p) => `
-      <article class="project reveal" data-category="${p.category}">
-        <div class="project-thumb" style="background: linear-gradient(135deg, ${p.gradient[0]}, ${p.gradient[1]})">
-          <span>${p.emoji}</span>
-        </div>
-        <div class="project-body">
-          <h3>${p.title}</h3>
-          <p>${p.description}</p>
-          <ul class="tags">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-          <div class="project-links">
-            ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">Demo ↗</a>` : ""}
-            ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">Kode ↗</a>` : ""}
+// ============================================================
+//  Proyek
+// ============================================================
+const list = document.getElementById("projects");
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function renderProjects(filter) {
+  const items = projects.filter((p) => filter === "all" || p.category === filter);
+  if (!items.length) {
+    list.innerHTML = `<li class="projects-empty">Belum ada proyek di kategori ini.</li>`;
+    return;
+  }
+  list.innerHTML = items
+    .map((p) => {
+      const links = [
+        p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Kunjungi situs<span class="sr"> ${esc(p.title)}</span></a>` : "",
+        p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">Lihat kode<span class="sr"> ${esc(p.title)}</span></a>` : "",
+      ].join("");
+      return `
+        <li class="project">
+          <div>
+            <h3>${esc(p.title)}</h3>
+            <span class="project-kind">${KIND[p.category] || ""}</span>
           </div>
-        </div>
-      </article>`
-    )
+          <div>
+            <p class="project-desc">${esc(p.description)}</p>
+            ${p.tags.length ? `<p class="project-tags">${p.tags.map(esc).join(", ")}</p>` : ""}
+          </div>
+          <div class="project-links">${links}</div>
+        </li>`;
+    })
     .join("");
 }
-renderProjects();
 
-// Filter proyek
-document.getElementById("filters").addEventListener("click", (e) => {
+document.getElementById("filters")?.addEventListener("click", (e) => {
   const btn = e.target.closest(".filter");
   if (!btn) return;
-  document.querySelectorAll(".filter").forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
-  const f = btn.dataset.filter;
-  grid.querySelectorAll(".project").forEach((card) => {
-    card.classList.toggle("hidden", f !== "all" && card.dataset.category !== f);
-  });
+  document.querySelectorAll(".filter").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  renderProjects(btn.dataset.filter);
 });
+
+renderProjects("all");
 
 // ============================================================
 //  Tema terang / gelap
 // ============================================================
-const root = document.documentElement;
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme) root.dataset.theme = savedTheme;
-else if (window.matchMedia("(prefers-color-scheme: light)").matches) root.dataset.theme = "light";
-
-document.getElementById("themeToggle").addEventListener("click", () => {
-  const next = root.dataset.theme === "light" ? "dark" : "light";
-  root.dataset.theme = next;
-  localStorage.setItem("theme", next);
+const themeBtn = document.getElementById("themeToggle");
+function syncThemeLabel() {
+  themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Ganti ke tema terang" : "Ganti ke tema gelap");
+}
+themeBtn.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", root.dataset.theme);
+  syncThemeLabel();
 });
+syncThemeLabel();
 
 // ============================================================
-//  Navbar: menu mobile, efek scroll, link aktif
+//  Tandai menu sesuai bagian yang sedang dibaca
 // ============================================================
-const nav = document.getElementById("nav");
-const navLinks = document.getElementById("navLinks");
-const toTop = document.getElementById("toTop");
-
-document.getElementById("menuBtn").addEventListener("click", () => navLinks.classList.toggle("open"));
-navLinks.addEventListener("click", (e) => {
-  if (e.target.tagName === "A") navLinks.classList.remove("open");
-});
-
-const sections = [...document.querySelectorAll("main section[id]")];
-window.addEventListener("scroll", () => {
-  const y = window.scrollY;
-  nav.classList.toggle("scrolled", y > 20);
-  toTop.classList.toggle("show", y > 600);
-
-  let current = "";
-  sections.forEach((s) => {
-    if (y >= s.offsetTop - 120) current = s.id;
-  });
-  navLinks.querySelectorAll("a").forEach((a) => {
-    a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
-  });
-});
-toTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
-
-// ============================================================
-//  Animasi reveal & counter
-// ============================================================
-const observer = new IntersectionObserver(
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+const spy = new IntersectionObserver(
   (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("visible");
-      entry.target.querySelectorAll("[data-count]").forEach(animateCount);
-      observer.unobserve(entry.target);
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach((a) => {
+        if (a.getAttribute("href") === `#${en.target.id}`) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
     });
   },
-  { threshold: 0.15 }
+  { rootMargin: "-45% 0px -50% 0px" }
 );
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-function animateCount(el) {
-  const target = +el.dataset.count;
-  const duration = 1500;
-  const start = performance.now();
-  const step = (now) => {
-    const progress = Math.min((now - start) / duration, 1);
-    el.textContent = Math.floor(target * (1 - Math.pow(1 - progress, 3)));
-    if (progress < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
+document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
 
 // ============================================================
-//  Efek mengetik
+//  Form kontak: membuka email pengunjung dengan pesan yang sudah terisi
 // ============================================================
-const typedEl = document.getElementById("typed");
-let wordIndex = 0, charIndex = typedWords[0].length, deleting = true;
+const form = document.getElementById("contactForm");
+const note = document.getElementById("formNote");
 
-function typeLoop() {
-  const word = typedWords[wordIndex];
-  charIndex += deleting ? -1 : 1;
-  typedEl.textContent = word.slice(0, charIndex);
-
-  let delay = deleting ? 60 : 110;
-  if (!deleting && charIndex === word.length) { deleting = true; delay = 1800; }
-  else if (deleting && charIndex === 0) {
-    deleting = false;
-    wordIndex = (wordIndex + 1) % typedWords.length;
-    delay = 300;
-  }
-  setTimeout(typeLoop, delay);
-}
-setTimeout(typeLoop, 1800);
-
-// ============================================================
-//  Form kontak (demo — sambungkan ke Formspree/EmailJS untuk produksi)
-// ============================================================
-document.getElementById("contactForm").addEventListener("submit", (e) => {
+form.addEventListener("submit", (e) => {
   e.preventDefault();
-  const note = document.getElementById("formNote");
-  note.textContent = "Terima kasih! Pesan Anda sudah terkirim. 🎉";
-  e.target.reset();
-  setTimeout(() => (note.textContent = ""), 4000);
+  const fields = [...form.querySelectorAll("input, textarea")];
+  let firstBad = null;
+  fields.forEach((f) => {
+    const ok = f.checkValidity() && f.value.trim() !== "";
+    f.setAttribute("aria-invalid", String(!ok));
+    if (!ok && !firstBad) firstBad = f;
+  });
+  if (firstBad) {
+    note.textContent = firstBad.type === "email" && firstBad.value
+      ? "Format email belum benar. Contoh: nama@domain.com"
+      : "Lengkapi nama, email, dan pesan sebelum mengirim.";
+    firstBad.focus();
+    return;
+  }
+  if (!CONTACT_EMAIL) {
+    note.textContent = "Form belum bisa dipakai: alamat email tujuan belum diatur.";
+    return;
+  }
+  const d = new FormData(form);
+  const subject = `Pesan dari ${d.get("name")}`;
+  const body = `${d.get("message")}\n\n${d.get("name")} (${d.get("email")})`;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  note.textContent = "Aplikasi email Anda dibuka dengan pesan yang sudah terisi. Tinggal tekan kirim.";
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
